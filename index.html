@@ -31,6 +31,8 @@ footer a{color:#2563eb}
 <p><strong>KarobarSaathi</strong> — <a href="https://karobarsaathi.co.in">karobarsaathi.co.in</a></p>
 <p>Estimate only — actual take-home depends on regime, deductions, state and employer structure. Not tax advice.</p>
 </footer>
+<style>#ks-hist{margin-top:1rem}#ks-hist .hitem{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:.6rem .8rem;margin-top:.4rem;font-size:.85rem;display:flex;justify-content:space-between;gap:1rem}#ks-hist button{background:none;border:0;color:#7c3aed;cursor:pointer;font-size:.8rem}</style>
+<div id="ks-premium" style="margin-top:1.5rem"></div><div id="ks-hist" style="display:none"></div>
 <script>
 function calc(){
   const gross=parseFloat(document.getElementById('c').value);
@@ -51,6 +53,17 @@ function calc(){
   document.getElementById('res').innerHTML=html;
   document.getElementById('res').style.display='block';
 }
+</script>
+<script src="ks-premium.js"></script>
+<script>
+
+KSPremium.mount('salary-calculator','ks-premium',{features:['Calculation history','Printable report'],onChange:function(s){document.getElementById('ks-hist').style.display=s==='premium'?'block':'none';if(s==='premium')renderHist()}});
+var _calc2=calc;
+calc=function(){_calc2();if(KSPremium.active('salary-calculator'))saveHist()};
+function hist(){try{return JSON.parse(localStorage.getItem('ks_hist_sal')||'[]')}catch(e){return[]}}
+function saveHist(){var t=document.getElementById('res').innerText;if(!t)return;var h=hist();h.unshift({t:new Date().toLocaleString(),x:t});localStorage.setItem('ks_hist_sal',JSON.stringify(h.slice(0,10)))}
+function renderHist(){var h=hist(),el=document.getElementById('ks-hist');el.innerHTML='<h3 style="margin:.5rem 0">Calculation history</h3>'+(h.length?h.map(function(x){return '<div class="hitem"><span>'+x.t.replace(/</g,'&lt;')+'</span><span style="white-space:pre-line;font-size:.75rem">'+x.x.replace(/</g,'&lt;')+'</span></div>'}).join(''):'<p style="color:#888;font-size:.85rem">No saved calculations yet.</p>')+'<button onclick="window.print()" style="margin-top:.6rem;padding:.5rem 1rem;background:#7c3aed;color:#fff;border:0;border-radius:8px;cursor:pointer">Print / Save as PDF</button>';}
+
 </script>
 </body>
 </html>

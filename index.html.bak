@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary Calculator — KarobarSaathi</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:2rem auto;padding:0 1rem;color:#111;background:#fafafa}
+h1{font-size:1.8rem}p.sub{color:#555}
+label{display:block;margin-top:1rem;font-weight:600;font-size:.9rem}
+input{width:100%;padding:.7rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;margin-top:.3rem;box-sizing:border-box}
+button{width:100%;margin-top:1rem;padding:.8rem;background:#2563eb;color:#fff;border:0;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer}
+.res{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:1rem;margin-top:1rem}
+.res .row{display:flex;justify-content:space-between;padding:.3rem 0}
+.res .total{border-top:1px solid #ddd;margin-top:.5rem;padding-top:.5rem;font-weight:700}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #ddd;font-size:.85rem;color:#555}
+footer a{color:#2563eb}
+.err{color:#b91c1c;font-size:.85rem;display:none}
+</style>
+</head>
+<body>
+<h1>Indian Salary Calculator</h1>
+<p class="sub">Estimate in-hand monthly salary after standard deduction &amp; simplified tax (new regime assumptions). Free, no signup.</p>
+<label>Gross monthly salary (₹)</label>
+<input id="c" type="number" min="0" step="1" placeholder="e.g. 50000">
+<div class="err" id="err"></div>
+<button onclick="calc()">Calculate</button>
+<div class="res" id="res" style="display:none"></div>
+<footer>
+<p>For more useful tools like this, visit our website.</p>
+<p><strong>KarobarSaathi</strong> — <a href="https://karobarsaathi.co.in">karobarsaathi.co.in</a></p>
+<p>Estimate only — actual take-home depends on regime, deductions, state and employer structure. Not tax advice.</p>
+</footer>
+<style>#ks-hist{margin-top:1rem}#ks-hist .hitem{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:.6rem .8rem;margin-top:.4rem;font-size:.85rem;display:flex;justify-content:space-between;gap:1rem}#ks-hist button{background:none;border:0;color:#7c3aed;cursor:pointer;font-size:.8rem}</style>
+<div id="ks-premium" style="margin-top:1.5rem"></div><div id="ks-hist" style="display:none"></div>
+<script>
+function calc(){
+  const gross=parseFloat(document.getElementById('c').value);
+  const err=document.getElementById('err');
+  if(isNaN(gross)||gross<0){err.textContent='Enter a valid salary amount';err.style.display='block';return}
+  err.style.display='none';
+  const hra=gross*0.4, std=gross*0.2;
+  const taxable=Math.max(0,gross-hra-std);
+  const tax=taxable*0.1;
+  const rows=[
+    ['HRA exemption (40%)','₹'+hra.toFixed(0)],
+    ['Standard deduction (20%)','₹'+std.toFixed(0)],
+    ['Taxable income','₹'+taxable.toFixed(0)],
+    ['Est. tax (10%)','₹'+tax.toFixed(0)],
+  ];
+  let html=rows.map(r=>'<div class="row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+  html+='<div class="row total"><span>Net in-hand (monthly)</span><span>₹'+(gross-tax).toFixed(0)+'</span></div>';
+  document.getElementById('res').innerHTML=html;
+  document.getElementById('res').style.display='block';
+}
+</script>
+<script src="ks-premium.js"></script>
+<script>
+
+KSPremium.mount('salary-calculator','ks-premium',{features:['Calculation history','Printable report'],onChange:function(s){document.getElementById('ks-hist').style.display=s==='premium'?'block':'none';if(s==='premium')renderHist()}});
+var _calc2=calc;
+calc=function(){_calc2();if(KSPremium.active('salary-calculator'))saveHist()};
+function hist(){try{return JSON.parse(localStorage.getItem('ks_hist_sal')||'[]')}catch(e){return[]}}
+function saveHist(){var t=document.getElementById('res').innerText;if(!t)return;var h=hist();h.unshift({t:new Date().toLocaleString(),x:t});localStorage.setItem('ks_hist_sal',JSON.stringify(h.slice(0,10)))}
+function renderHist(){var h=hist(),el=document.getElementById('ks-hist');el.innerHTML='<h3 style="margin:.5rem 0">Calculation history</h3>'+(h.length?h.map(function(x){return '<div class="hitem"><span>'+x.t.replace(/</g,'&lt;')+'</span><span style="white-space:pre-line;font-size:.75rem">'+x.x.replace(/</g,'&lt;')+'</span></div>'}).join(''):'<p style="color:#888;font-size:.85rem">No saved calculations yet.</p>')+'<button onclick="window.print()" style="margin-top:.6rem;padding:.5rem 1rem;background:#7c3aed;color:#fff;border:0;border-radius:8px;cursor:pointer">Print / Save as PDF</button>';}
+
+</script>
+</body>
+</html>
