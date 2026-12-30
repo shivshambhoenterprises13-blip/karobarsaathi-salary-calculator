@@ -65,5 +65,12 @@ function saveHist(){var t=document.getElementById('res').innerText;if(!t)return;
 function renderHist(){var h=hist(),el=document.getElementById('ks-hist');el.innerHTML='<h3 style="margin:.5rem 0">Calculation history</h3>'+(h.length?h.map(function(x){return '<div class="hitem"><span>'+x.t.replace(/</g,'&lt;')+'</span><span style="white-space:pre-line;font-size:.75rem">'+x.x.replace(/</g,'&lt;')+'</span></div>'}).join(''):'<p style="color:#888;font-size:.85rem">No saved calculations yet.</p>')+'<button onclick="window.print()" style="margin-top:.6rem;padding:.5rem 1rem;background:#7c3aed;color:#fff;border:0;border-radius:8px;cursor:pointer">Print / Save as PDF</button>';}
 
 </script>
+<footer class="ks-footer" style="margin-top:1.5rem;padding:.9rem 1.1rem;background:#F5F8FC;border:1px solid #dbe4f0;border-radius:12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;">
+<p style="margin:0 0 .3rem;font-size:.85rem;color:#334155;"><strong style="color:#176B78;">KarobarSaathi</strong> — free business tools for Indian SMEs.</p>
+<p style="margin:0;font-size:.8rem;line-height:1.6;">
+<a href="https://karobarsaathi.co.in/" style="color:#176B78;text-decoration:none;font-weight:600;" rel="noopener">karobarsaathi.co.in</a>
+&nbsp;·&nbsp;<a href="https://karobarsaathi.co.in/tools" style="color:#176B78;" rel="noopener">Explore All Free Tools</a>
+&nbsp;·&nbsp;<a href="https://karobarsaathi.co.in/tools" style="color:#176B78;" rel="noopener">More Business Tools by KarobarSaathi</a>
+</p></footer>
 </body>
 </html>
